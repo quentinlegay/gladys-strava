@@ -1,0 +1,51 @@
+# -----------------------------------------------------------------------------
+# Store admission checks: `npx github:GladysAssistant/integration-store .`
+#
+# The same validator the store's indexer applies: manifest schema, texts in
+# every language, docs, and the `docker_image` published on its registry.
+#
+# Triggers:
+#   - every pull request and every push to main -> a manifest or docs change
+#     that the store would reject shows up before the release;
+#   - every Monday -> the validator follows the store repository's default
+#     branch, so a new admission rule shows up even when nothing changed here;
+#   - a manual run (workflow_dispatch).
+#
+# The image check queries the registry for the manifest's `docker_image`. That
+# tag only changes in the Release workflow, which builds and pushes the image
+# itself, so the tag already in the manifest exists on every other commit.
+# -----------------------------------------------------------------------------
+name: Store check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+# The validator only reads the code: no write scope for the token, whatever
+# the repository default is.
+permissions:
+  contents: read
+
+jobs:
+  store-check:
+    runs-on: ubuntu-latest
+    name: Store admission checks
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false # no git push here
+
+      # The validator requires Node 24 (its `engines`).
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Validate against the store admission rules
+        run: npx --yes github:GladysAssistant/integration-store .
