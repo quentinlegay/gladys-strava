@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ## [1.0.4] - 2026-10-27
 
 ### Added
@@ -68,7 +70,8 @@ the notes of the version's GitHub Release.
 - CI (format, lint, tests on Node 22 and 24, Docker build), UI-driven Release
   workflow, multi-arch image build and GitHub Releases.
 
-[Unreleased]: https://github.com/quentinlegay/gladys-strava/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/quentinlegay/gladys-strava/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/quentinlegay/gladys-strava/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/quentinlegay/gladys-strava/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/quentinlegay/gladys-strava/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/quentinlegay/gladys-strava/compare/v1.0.1...v1.0.2
