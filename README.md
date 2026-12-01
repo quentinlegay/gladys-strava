@@ -106,7 +106,8 @@ npm start
 ```
 
 Check the store admission rules locally (the image check only passes once a
-version is released):
+version is released; the `Store check` workflow runs it on every pull request,
+every push to `main` and every Monday):
 
 ```bash
 npx github:GladysAssistant/integration-store .
